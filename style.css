@@ -28,6 +28,10 @@ body {
   padding: 24px;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -293,6 +297,45 @@ body::after {
   color: var(--crimson);
 }
 
+.plans-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.86);
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.plans-modal.open {
+  display: flex;
+}
+
+.plans-modal-image {
+  width: min(100%, 520px);
+  max-height: calc(100vh - 48px);
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.plans-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
@@ -319,5 +362,15 @@ body::after {
   .logo-ring {
     width: 112px;
     height: 112px;
+  }
+
+  .plans-modal {
+    padding: 10px;
+  }
+
+  .plans-modal-image {
+    width: 100%;
+    max-height: calc(100vh - 20px);
+    border-radius: 10px;
   }
 }

@@ -27,7 +27,7 @@
 
   <div class="links">
 
-    <a href="logos/planos%20academia%20F%C3%AAnix.jpeg" class="link-btn" target="_blank" rel="noopener noreferrer">
+    <a href="#" class="link-btn" id="plans-btn">
       <div class="btn-icon"><i class="fa-solid fa-dumbbell"></i></div>
       <span class="btn-label">Nossos planos</span>
       <span class="btn-arrow">›</span>
@@ -57,6 +57,48 @@
     <div class="footer-city">Salitre <span>•</span> CE</div>
   </div>
 </div>
+
+<div class="plans-modal" id="plans-modal" aria-hidden="true">
+  <button class="plans-modal-close" id="plans-modal-close" aria-label="Fechar imagem dos planos">&times;</button>
+  <img src="logos/planos academia Fênix.jpeg" alt="Tabela de planos da Academia Fênix" class="plans-modal-image">
+</div>
+
+<script>
+  const plansBtn = document.getElementById('plans-btn');
+  const plansModal = document.getElementById('plans-modal');
+  const plansModalClose = document.getElementById('plans-modal-close');
+
+  const openPlansModal = () => {
+    plansModal.classList.add('open');
+    plansModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  };
+
+  const closePlansModal = () => {
+    plansModal.classList.remove('open');
+    plansModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+
+  plansBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    openPlansModal();
+  });
+
+  plansModalClose.addEventListener('click', closePlansModal);
+
+  plansModal.addEventListener('click', (event) => {
+    if (event.target === plansModal) {
+      closePlansModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && plansModal.classList.contains('open')) {
+      closePlansModal();
+    }
+  });
+</script>
 
 </body>
 </html>
